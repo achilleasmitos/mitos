@@ -155,83 +155,114 @@ const First_Implies_Second = <Proposition extends SimpleProposition>(
 
 //#region Rules of Inference
 const modus_ponens = <Proposition extends SimpleProposition>(
-  implication: FirstImpliesSecond_ReturnType<Proposition>,
+  P_implies_Q: FirstImpliesSecond_ReturnType<Proposition>,
+  P: Proposition, // Note: not necessary as in the other rules, but included for consistency and uniformity with how the rules are stated in formal language
 ): Proposition => {
-  if (!implication.value()) {
+  // Sanity check: the underlying proposition `P` of `P_implies_Q` and the provided `P` must match for the inference to be valid
+  if (P_implies_Q.first !== P) {
     throw new Error(
-      `Invalid inference: "${implication.first.displayName()}" does not imply "${implication.second.displayName()}": implication is ${String(implication.value())}`,
+      `Invalid inference: "${P_implies_Q.first.displayName()}" does not match "${P.displayName()}"`,
     );
   }
 
-  if (!implication.first.value()) {
+  if (!P_implies_Q.value()) {
     throw new Error(
-      `Invalid inference: "${implication.first.displayName()}" is not true, cannot infer "${implication.second.displayName()}"`,
+      `Invalid inference: "${P_implies_Q.first.displayName()}" does not imply "${P_implies_Q.second.displayName()}": implication is ${String(P_implies_Q.value())}`,
     );
   }
 
-  implication.second.setValue(true);
-  return implication.second;
+  if (!P.value()) {
+    throw new Error(
+      `Invalid inference: "${P.displayName()}" is not true, cannot infer "${P_implies_Q.second.displayName()}"`,
+    );
+  }
+
+  P_implies_Q.second.setValue(true);
+  return P_implies_Q.second;
 };
 
 const modus_tollens = <Proposition extends SimpleProposition>(
-  implication: FirstImpliesSecond_ReturnType<Proposition>,
+  P_implies_Q: FirstImpliesSecond_ReturnType<Proposition>,
+  NotQ: Logical_Not_ReturnType<Proposition>, // Note: NotQ is treated as a different proposition from ~Q
 ): Proposition => {
-  if (!implication.value()) {
+  // The underlying proposition `Q` of `P_implies_Q` and `NotQ` must match for the inference to be valid
+  if (P_implies_Q.second !== NotQ.first) {
     throw new Error(
-      `Invalid inference: "${implication.first.displayName()}" does not imply "${implication.second.displayName()}": implication is ${String(implication.value())}`,
+      `Invalid inference: "${P_implies_Q.second.displayName()}" does not match "${NotQ.first.displayName()}"`,
     );
   }
 
-  if (!Logical_Not(implication.second).value()) {
+  if (!P_implies_Q.value()) {
     throw new Error(
-      `Invalid inference: "${implication.second.displayName()}" is not true, cannot infer "${implication.first.displayName()}"`,
+      `Invalid inference: "${P_implies_Q.first.displayName()}" does not imply "${P_implies_Q.second.displayName()}": implication is ${String(P_implies_Q.value())}`,
     );
   }
 
-  const notFirst = Logical_Not(implication.first);
+  if (!NotQ.value()) {
+    throw new Error(
+      `Invalid inference: "${P_implies_Q.second.displayName()}" is not true, cannot infer "${P_implies_Q.first.displayName()}"`,
+    );
+  }
+
+  const notFirst = Logical_Not(P_implies_Q.first);
   notFirst.setValue(true);
   return notFirst as unknown as Proposition;
 };
 
 const hypothetical_syllogism = <Proposition extends SimpleProposition>(
-  firstImpliesSecond: FirstImpliesSecond_ReturnType<Proposition>,
-  secondImpliesThird: FirstImpliesSecond_ReturnType<Proposition>,
+  P_implies_Q: FirstImpliesSecond_ReturnType<Proposition>,
+  Q_implies_R: FirstImpliesSecond_ReturnType<Proposition>,
 ): Proposition => {
-  if (!firstImpliesSecond.value()) {
+  // The underlying proposition `Q` of `P_implies_Q` and `Q_implies_R` must match for the inference to be valid
+  if (P_implies_Q.second !== Q_implies_R.first) {
     throw new Error(
-      `Invalid inference: "${firstImpliesSecond.first.displayName()}" does not imply "${firstImpliesSecond.second.displayName()}"`,
+      `Invalid inference: "${P_implies_Q.second.displayName()}" does not match "${Q_implies_R.first.displayName()}"`,
     );
   }
 
-  if (!secondImpliesThird.value()) {
+  if (!P_implies_Q.value()) {
     throw new Error(
-      `Invalid inference: "${secondImpliesThird.first.displayName()}" does not imply "${secondImpliesThird.second.displayName()}"`,
+      `Invalid inference: "${P_implies_Q.first.displayName()}" does not imply "${P_implies_Q.second.displayName()}"`,
     );
   }
 
-  const firstImpliesThird = First_Implies_Second(
-    firstImpliesSecond.first,
-    secondImpliesThird.second,
+  if (!Q_implies_R.value()) {
+    throw new Error(
+      `Invalid inference: "${Q_implies_R.first.displayName()}" does not imply "${Q_implies_R.second.displayName()}"`,
+    );
+  }
+
+  const P_implies_R = First_Implies_Second(
+    P_implies_Q.first,
+    Q_implies_R.second,
   );
-  firstImpliesThird.setValue(true);
-  return firstImpliesThird as unknown as Proposition;
+  P_implies_R.setValue(true);
+  return P_implies_R as unknown as Proposition;
 };
 
 const disjunctive_syllogism = <Proposition extends SimpleProposition>(
-  P_Or_Q: Logical_Or_ReturnType<Proposition>,
+  P_or_Q: Logical_Or_ReturnType<Proposition>,
+  NotP: Logical_Not_ReturnType<Proposition>, // Note: NotP is treated as a different proposition from ~P
 ): Proposition => {
-  if (!P_Or_Q.value()) {
-    throw new Error(`Invalid inference: "${P_Or_Q.displayName()}" is not true`);
-  }
-
-  if (!Logical_Not(P_Or_Q.first).value()) {
+  // The underlying proposition `P` of `P_or_Q` and `NotP` must match for the inference to be valid
+  if (P_or_Q.first !== NotP.first) {
     throw new Error(
-      `Invalid inference: "${P_Or_Q.first.displayName()}" is not true, cannot infer "${P_Or_Q.second.displayName()}"`,
+      `Invalid inference: "${P_or_Q.first.displayName()}" does not match "${NotP.first.displayName()}"`,
     );
   }
 
-  P_Or_Q.second.setValue(true);
-  return P_Or_Q.second;
+  if (!P_or_Q.value()) {
+    throw new Error(`Invalid inference: "${P_or_Q.displayName()}" is not true`);
+  }
+
+  if (!NotP.value()) {
+    throw new Error(
+      `Invalid inference: "${P_or_Q.first.displayName()}" is not true, cannot infer "${P_or_Q.second.displayName()}"`,
+    );
+  }
+
+  P_or_Q.second.setValue(true);
+  return P_or_Q.second;
 };
 
 const double_negation_elimination = <Proposition extends SimpleProposition>(

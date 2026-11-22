@@ -20,7 +20,7 @@ console.log(
   `\nIf we try modus ponens now, it will throw an error because Q (and hence P_Implies_Q) is undefined:\n`,
 );
 try {
-  const result = rules_of_inference.modus_ponens(P_Implies_Q);
+  const result = rules_of_inference.modus_ponens(P_Implies_Q, P);
   console.log("Result:", result.displayName(), "=", result.value());
 } catch (error) {
   console.error("Error:", (error as Error).message);
@@ -31,7 +31,7 @@ console.log(
 );
 P_Implies_Q.setValue(true);
 console.log("Applying modus ponens to P and Q...");
-const result = rules_of_inference.modus_ponens(P_Implies_Q);
+const result = rules_of_inference.modus_ponens(P_Implies_Q, P);
 console.log("Result:", result.displayName(), "=", result.value());
 
 console.log("====================");
