@@ -154,6 +154,9 @@ const First_Implies_Second = <Proposition extends SimpleProposition>(
 };
 
 //#region Rules of Inference
+// TODO: Sync with https://en.wikipedia.org/wiki/Propositional_logic#Inference_rules,
+// as some rules (for example, disjunctive syllogism) are not primitive and can be constructed
+// from the set of 10 primitive rules given here.
 const modus_ponens = <Proposition extends SimpleProposition>(
   P_implies_Q: FirstImpliesSecond_ReturnType<Proposition>,
   P: Proposition, // Note: not necessary as in the other rules, but included for consistency and uniformity with how the rules are stated in formal language
