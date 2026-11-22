@@ -33,3 +33,14 @@ P_Implies_Q.setValue(true);
 console.log("Applying modus ponens to P and Q...");
 const result = rules_of_inference.modus_ponens(P_Implies_Q);
 console.log("Result:", result.displayName(), "=", result.value());
+
+console.log("====================");
+console.log("Final Values:");
+console.log("P:", P.displayName(), "=", P.value());
+console.log(
+  `"P_Implies_Q:"`,
+  P_Implies_Q.displayName(),
+  "=",
+  P_Implies_Q.value(),
+);
+console.log("Q (result):", Q.displayName(), "=", Q.value());
