@@ -165,7 +165,7 @@ const modus_ponens = <Proposition extends SimpleProposition>(
 
   if (!implication.first.value()) {
     throw new Error(
-      `Invalid inference: "${implication.first.displayName()}" is false, cannot infer "${implication.second.displayName()}"`,
+      `Invalid inference: "${implication.first.displayName()}" is not true, cannot infer "${implication.second.displayName()}"`,
     );
   }
 
@@ -184,7 +184,7 @@ const modus_tollens = <Proposition extends SimpleProposition>(
 
   if (!Logical_Not(implication.second).value()) {
     throw new Error(
-      `Invalid inference: "${implication.second.displayName()}" is true, cannot infer "${implication.first.displayName()}"`,
+      `Invalid inference: "${implication.second.displayName()}" is not true, cannot infer "${implication.first.displayName()}"`,
     );
   }
 
@@ -221,14 +221,12 @@ const disjunctive_syllogism = <Proposition extends SimpleProposition>(
   P_Or_Q: Logical_Or_ReturnType<Proposition>,
 ): Proposition => {
   if (!P_Or_Q.value()) {
-    throw new Error(
-      `Invalid inference: Neither "${P_Or_Q.first.displayName()}" nor "${P_Or_Q.second.displayName()}" is true`,
-    );
+    throw new Error(`Invalid inference: "${P_Or_Q.displayName()}" is not true`);
   }
 
   if (!Logical_Not(P_Or_Q.first).value()) {
     throw new Error(
-      `Invalid inference: "${P_Or_Q.first.displayName()}" is true, cannot infer "${P_Or_Q.second.displayName()}"`,
+      `Invalid inference: "${P_Or_Q.first.displayName()}" is not true, cannot infer "${P_Or_Q.second.displayName()}"`,
     );
   }
 
