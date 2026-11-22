@@ -236,9 +236,15 @@ const disjunctive_syllogism = <Proposition extends SimpleProposition>(
   return P_Or_Q.second;
 };
 
-const double_negation = <Proposition extends SimpleProposition>(
+const double_negation_elimination = <Proposition extends SimpleProposition>(
   NotNotP: Logical_Not_ReturnType<Logical_Not_ReturnType<Proposition>>,
 ): Proposition => {
+  if (!NotNotP.value()) {
+    throw new Error(
+      `Invalid inference: "${NotNotP.displayName()}" is not true, cannot infer "${NotNotP.first.first.displayName()}"`,
+    );
+  }
+
   NotNotP.first.first.setValue(true);
   return NotNotP.first.first;
 };
@@ -248,7 +254,7 @@ const rules_of_inference = {
   modus_tollens,
   hypothetical_syllogism,
   disjunctive_syllogism,
-  double_negation,
+  double_negation_elimination,
 };
 //#endregion Rules of Inference
 
