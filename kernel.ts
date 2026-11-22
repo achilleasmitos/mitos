@@ -1,39 +1,66 @@
-export type PropositionType = "simple" | "not" | "implies";
-
-type PropositionBase = {
+//#region Proposition Definitions
+export type PropositionBase = {
   value: () => boolean | undefined;
   displayName: () => string;
   setValue: (value: boolean | undefined) => void;
 };
 
-export type SimpleProposition = PropositionBase & {
-  readonly _type: "simple";
+export interface Logical_SimpleProposition extends PropositionBase {
+  readonly _kind: "simple";
+}
+
+export interface Logical_NotProposition<
+  P extends LogicalProposition = LogicalProposition,
+> extends PropositionBase {
+  readonly _kind: "not";
+  first: P;
+}
+
+export interface Logical_ImpliesProposition<
+  P extends LogicalProposition = LogicalProposition,
+  Q extends LogicalProposition = LogicalProposition,
+> extends PropositionBase {
+  readonly _kind: "implies";
+  first: P;
+  second: Q;
+}
+
+export type LogicalProposition =
+  | Logical_SimpleProposition
+  | Logical_NotProposition
+  | Logical_ImpliesProposition;
+//#endregion Proposition Definitions
+
+//#region Proposition Helpers
+export const PropositionsEqual = (
+  A: LogicalProposition,
+  B: LogicalProposition,
+): boolean => {
+  if (A._kind !== B._kind) {
+    return false;
+  }
+
+  switch (A._kind) {
+    case "simple":
+      return A === B;
+    case "not":
+      return PropositionsEqual(A.first, (B as Logical_NotProposition).first);
+    case "implies":
+      return (
+        PropositionsEqual(A.first, (B as Logical_ImpliesProposition).first) &&
+        PropositionsEqual(A.second, (B as Logical_ImpliesProposition).second)
+      );
+  }
 };
 
-type Logical_Not_ReturnType<Proposition> = PropositionBase & {
-  readonly _type: "not";
-  first: Proposition;
-};
-
-export type Logical_Implies_ReturnType<Proposition> = PropositionBase & {
-  readonly _type: "implies";
-  first: Proposition;
-  second: Proposition;
-};
-
-export type GeneralProposition<Proposition> =
-  | SimpleProposition
-  | Logical_Not_ReturnType<Proposition>
-  | Logical_Implies_ReturnType<Proposition>;
-
-const createSimpleProposition = (
+export const createSimpleProposition = (
   initialValue: boolean | undefined,
   name: string,
-): SimpleProposition => {
+): Logical_SimpleProposition => {
   let currentValue = initialValue;
 
   return {
-    _type: "simple",
+    _kind: "simple",
     value: () => currentValue,
     displayName: () => name,
     setValue: (value) => {
@@ -41,47 +68,17 @@ const createSimpleProposition = (
     },
   };
 };
+//#endregion Proposition Helpers
 
-export const PropositionsEqual = <
-  Proposition extends GeneralProposition<Proposition>,
->(
-  A: GeneralProposition<Proposition>,
-  B: GeneralProposition<Proposition>,
-): boolean => {
-  if (A._type === B._type) {
-    return false;
-  }
-
-  switch (A._type) {
-    case "simple":
-      return A === B;
-    case "not":
-      return PropositionsEqual(
-        A.first,
-        (B as Logical_Not_ReturnType<Proposition>).first,
-      );
-    case "implies":
-      return (
-        PropositionsEqual(
-          A.first,
-          (B as Logical_Implies_ReturnType<Proposition>).first,
-        ) &&
-        PropositionsEqual(
-          A.second,
-          (B as Logical_Implies_ReturnType<Proposition>).second,
-        )
-      );
-  }
-};
-
-const Logical_Not = <Proposition extends PropositionBase>(
-  P: Readonly<Proposition>,
-): Logical_Not_ReturnType<Proposition> => {
+//#region Proposition Operators
+export const Logical_Not = <P extends LogicalProposition>(
+  P: P,
+): Logical_NotProposition<P> => {
   let override: boolean | undefined;
   let isOverridden = false;
 
   return {
-    _type: "not",
+    _kind: "not",
     value: () => {
       if (isOverridden) {
         return override;
@@ -99,15 +96,18 @@ const Logical_Not = <Proposition extends PropositionBase>(
   };
 };
 
-const First_Implies_Second = <Proposition extends PropositionBase>(
-  P: Readonly<Proposition>,
-  Q: Readonly<Proposition>,
-): Logical_Implies_ReturnType<Proposition> => {
+export const First_Implies_Second = <
+  P extends LogicalProposition,
+  Q extends LogicalProposition,
+>(
+  P: P,
+  Q: Q,
+): Logical_ImpliesProposition<P, Q> => {
   let override: boolean | undefined;
   let isOverridden = false;
 
   return {
-    _type: "implies",
+    _kind: "implies",
     value: () => {
       if (isOverridden) {
         return override;
@@ -128,103 +128,109 @@ const First_Implies_Second = <Proposition extends PropositionBase>(
     second: Q,
   };
 };
+//#endregion Proposition Operators
 
 //#region Rules of Inference
-const modus_ponens = <Proposition extends GeneralProposition<Proposition>>(
-  P_implies_Q: Logical_Implies_ReturnType<Proposition>,
-  P: Proposition, // Note: not necessary as in the other rules, but included for consistency and uniformity with how the rules are stated in formal language
-): Proposition => {
-  // Sanity check: the underlying proposition `P` of `P_implies_Q` and the provided `P` must match for the inference to be valid
-  if (PropositionsEqual(P_implies_Q.first, P)) {
+const modus_ponens = <
+  P extends LogicalProposition,
+  Q extends LogicalProposition,
+>(
+  PImpliesQ: Logical_ImpliesProposition<P, Q>,
+  P: NoInfer<P>,
+): Q => {
+  // The underlying proposition `P` of `P_implies_Q` and the provided `P` must match for the inference to be valid
+  if (!PropositionsEqual(PImpliesQ.first, P)) {
     throw new Error(
-      `Invalid inference: "${P_implies_Q.first.displayName()}" does not match "${P.displayName()}"`,
+      `Invalid inference: "${PImpliesQ.first.displayName()}" does not match "${P.displayName()}"`,
     );
   }
 
-  if (!P_implies_Q.value()) {
+  if (!PImpliesQ.value()) {
     throw new Error(
-      `Invalid inference: "${P_implies_Q.first.displayName()}" does not imply "${P_implies_Q.second.displayName()}": implication is ${String(P_implies_Q.value())}`,
+      `Invalid inference: "${PImpliesQ.first.displayName()}" does not imply "${PImpliesQ.second.displayName()}": implication is ${String(PImpliesQ.value())}`,
     );
   }
 
   if (!P.value()) {
     throw new Error(
-      `Invalid inference: "${P.displayName()}" is not true, cannot infer "${P_implies_Q.second.displayName()}"`,
+      `Invalid inference: "${P.displayName()}" is not true, cannot infer "${PImpliesQ.second.displayName()}"`,
     );
   }
 
-  P_implies_Q.second.setValue(true);
-  return P_implies_Q.second;
+  PImpliesQ.second.setValue(true);
+  return PImpliesQ.second;
 };
 
-const rules_of_inference = {
+export const rules_of_inference = {
   modus_ponens,
 };
 //#endregion Rules of Inference
 
-export {
-  createSimpleProposition,
-  Logical_Not,
-  First_Implies_Second,
-  rules_of_inference,
-};
-
 //#region P2 Axioms
-const Axiom1 = <Proposition extends PropositionBase>(
-  P: Proposition,
-  Q: Proposition,
-): Logical_Implies_ReturnType<Proposition> => {
-  const QImpliesP = First_Implies_Second(Q, P) as unknown as Proposition;
-  const PImplies_QImpliesP_ = First_Implies_Second<Proposition>(P, QImpliesP);
+// P → (Q → P)
+const Axiom1 = <P extends LogicalProposition, Q extends LogicalProposition>(
+  P: P,
+  Q: Q,
+): Logical_ImpliesProposition<P, Logical_ImpliesProposition<Q, P>> => {
+  const QImpliesP = First_Implies_Second(Q, P);
+  const PImplies_QImpliesP_ = First_Implies_Second(P, QImpliesP);
   PImplies_QImpliesP_.setValue(true);
 
   return PImplies_QImpliesP_;
 };
 
-const Axiom2 = <Proposition extends PropositionBase>(
-  P: Proposition,
-  Q: Proposition,
-  R: Proposition,
-): Logical_Implies_ReturnType<Proposition> => {
-  const QImpliesR = First_Implies_Second(Q, R) as unknown as Proposition;
-  const PImplies_QImpliesR_ = First_Implies_Second(
-    P,
-    QImpliesR,
-  ) as unknown as Proposition;
-  const PImpliesQ = First_Implies_Second(P, Q) as unknown as Proposition;
-  const PImpliesR = First_Implies_Second(P, R) as unknown as Proposition;
+// (P → (Q → R)) → ((P → Q) → (P → R))
+const Axiom2 = <
+  P extends LogicalProposition,
+  Q extends LogicalProposition,
+  R extends LogicalProposition,
+>(
+  P: P,
+  Q: Q,
+  R: R,
+): Logical_ImpliesProposition<
+  Logical_ImpliesProposition<P, Logical_ImpliesProposition<Q, R>>,
+  Logical_ImpliesProposition<
+    Logical_ImpliesProposition<P, Q>,
+    Logical_ImpliesProposition<P, R>
+  >
+> => {
+  const QImpliesR = First_Implies_Second(Q, R);
+  const PImplies_QImpliesR_ = First_Implies_Second(P, QImpliesR);
+  const PImpliesQ = First_Implies_Second(P, Q);
+  const PImpliesR = First_Implies_Second(P, R);
   const _PImpliesQ_Implies_PImpliesR_ = First_Implies_Second(
     PImpliesQ,
     PImpliesR,
-  ) as unknown as Proposition;
-  const _PImplies_QImpliesR__Implies__PImpliesQ_Implies_PImpliesR__ =
-    First_Implies_Second<Proposition>(
-      PImplies_QImpliesR_,
-      _PImpliesQ_Implies_PImpliesR_,
-    );
-  _PImplies_QImpliesR__Implies__PImpliesQ_Implies_PImpliesR__.setValue(true);
+  );
+  const result = First_Implies_Second(
+    PImplies_QImpliesR_,
+    _PImpliesQ_Implies_PImpliesR_,
+  );
+  result.setValue(true);
 
-  return _PImplies_QImpliesR__Implies__PImpliesQ_Implies_PImpliesR__;
+  return result;
 };
 
-const Axiom3 = <Proposition extends PropositionBase>(
-  P: Proposition,
-  Q: Proposition,
-): Logical_Implies_ReturnType<Proposition> => {
-  const NotP = Logical_Not(P) as unknown as Proposition;
-  const NotQ = Logical_Not(Q) as unknown as Proposition;
-  const NotPImpliesNotQ = First_Implies_Second(
-    NotP,
-    NotQ,
-  ) as unknown as Proposition;
-  const QImpliesP = First_Implies_Second(Q, P) as unknown as Proposition;
-  const _NotPImpliesNotQ_Implies_QImpliesP_ = First_Implies_Second<Proposition>(
-    NotPImpliesNotQ,
-    QImpliesP,
-  );
-  _NotPImpliesNotQ_Implies_QImpliesP_.setValue(true);
+// (¬P → ¬Q) → (Q → P)
+const Axiom3 = <P extends LogicalProposition, Q extends LogicalProposition>(
+  P: P,
+  Q: Q,
+): Logical_ImpliesProposition<
+  Logical_ImpliesProposition<
+    Logical_NotProposition<P>,
+    Logical_NotProposition<Q>
+  >,
+  Logical_ImpliesProposition<Q, P>
+> => {
+  const NotP = Logical_Not(P);
+  const NotQ = Logical_Not(Q);
+  const NotPImpliesNotQ = First_Implies_Second(NotP, NotQ);
+  const QImpliesP = First_Implies_Second(Q, P);
+  const result = First_Implies_Second(NotPImpliesNotQ, QImpliesP);
+  result.setValue(true);
 
-  return _NotPImpliesNotQ_Implies_QImpliesP_;
+  return result;
 };
 
 export const p2_axioms = {
