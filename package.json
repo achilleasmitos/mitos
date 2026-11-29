@@ -1,8 +1,11 @@
 {
-  "name": "logic",
+  "name": "mittos",
+  "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
+    "ci": "npm run lint && npm run typecheck && npm test",
     "lint": "eslint .",
     "test": "tsx --test",
     "typecheck": "tsc --noEmit"
