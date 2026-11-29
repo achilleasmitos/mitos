@@ -2,7 +2,7 @@ import {
   createSimpleProposition,
   First_Implies_Second,
   rules_of_inference,
-} from "./kernel/index.ts";
+} from "./index.ts";
 
 const P = createSimpleProposition(true, "Kim is in Seoul");
 const Q = createSimpleProposition(undefined, "Kim is in South Korea");

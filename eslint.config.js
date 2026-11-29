@@ -1,0 +1,68 @@
+import tseslint from "typescript-eslint";
+
+const setValueScopeRule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description:
+        "restrict setValue calls to the kernel and modus_ponens_example.ts",
+    },
+    schema: [],
+    messages: {
+      restricted:
+        "setValue may only be called inside the kernel folder or modus_ponens_example.ts.",
+    },
+  },
+  create(context) {
+    return {
+      CallExpression(node) {
+        let callee = node.callee;
+        if (callee.type === "ChainExpression") {
+          callee = callee.expression;
+        }
+
+        if (callee.type !== "MemberExpression") {
+          return;
+        }
+
+        const property = callee.property;
+        const callsSetValue =
+          (!callee.computed &&
+            property.type === "Identifier" &&
+            property.name === "setValue") ||
+          (callee.computed &&
+            property.type === "Literal" &&
+            property.value === "setValue");
+
+        if (callsSetValue) {
+          context.report({ node, messageId: "restricted" });
+        }
+      },
+    };
+  },
+};
+
+export default tseslint.config(
+  {
+    files: ["**/*.ts"],
+    languageOptions: {
+      parser: tseslint.parser,
+    },
+    plugins: {
+      local: {
+        rules: {
+          "set-value-scope": setValueScopeRule,
+        },
+      },
+    },
+    rules: {
+      "local/set-value-scope": "error",
+    },
+  },
+  {
+    files: ["kernel/**/*.ts"],
+    rules: {
+      "local/set-value-scope": "off",
+    },
+  },
+);

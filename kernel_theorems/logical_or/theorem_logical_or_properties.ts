@@ -126,10 +126,7 @@ export const LogicalOrElimination = <
   const notRImpliesNotQ = ContrapositionOfImplication(Q, R);
   const notRImpliesNotP = ContrapositionOfImplication(P, R);
   const underNotR = rules_of_inference.modus_ponens(
-    LiftImplicationUnderContext(
-      notR,
-      notQImpliesNotPImpliesNotLogicalOrResult,
-    ),
+    LiftImplicationUnderContext(notR, notQImpliesNotPImpliesNotLogicalOrResult),
     notQImpliesNotPImpliesNotLogicalOrResult,
   );
   const underQImpliesR = rules_of_inference.modus_ponens(
