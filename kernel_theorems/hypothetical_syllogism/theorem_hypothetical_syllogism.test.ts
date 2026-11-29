@@ -38,7 +38,7 @@ const check = () => {
             "Dummy proposition, because theorem would not be applied",
           );
         }
-        return HypotheticalSyllogism(X, Y, Z);
+        return HypotheticalSyllogism(XImpliesY, YImplesZ);
       }),
     ),
   );
