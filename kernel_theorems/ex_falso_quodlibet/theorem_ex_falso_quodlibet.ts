@@ -1,7 +1,9 @@
 import {
   First_Implies_Second,
   type LogicalProposition,
+  type Logical_ImpliesProposition,
   Logical_Not,
+  type Logical_NotProposition,
   p2_axioms,
   rules_of_inference,
 } from "../../kernel/index.ts";
@@ -11,7 +13,10 @@ import {
 export const EFQ = <P extends LogicalProposition, Q extends LogicalProposition>(
   P: P,
   Q: Q,
-) => {
+): Logical_ImpliesProposition<
+  Logical_NotProposition<P>,
+  Logical_ImpliesProposition<P, Q>
+> => {
   const notP = Logical_Not(P); // ~P
   const notQ = Logical_Not(Q); // ~Q
   const notPImplies_notQImpliesnotP = p2_axioms.Axiom1(notP, notQ); // ~P -> (~Q -> ~P)

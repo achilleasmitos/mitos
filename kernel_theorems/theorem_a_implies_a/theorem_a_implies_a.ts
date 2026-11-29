@@ -9,9 +9,9 @@ import {
 
 // Also known as: Identity
 // A -> A
-export const AImpliesA = (
-  A: LogicalProposition,
-): Logical_ImpliesProposition => {
+export const AImpliesA = <A extends LogicalProposition>(
+  A: A,
+): Logical_ImpliesProposition<A, A> => {
   const B = createSimpleProposition(undefined, "PropositionB");
   const Q = First_Implies_Second(B, A);
   const instanceOfAxiom1 = p2_axioms.Axiom1(A, Q); // A -> ((B -> A) -> A)
