@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to `mittos`! The project is
+Thanks for your interest in contributing to `mitos`! The project is
 experimental and in alpha, so proposals that improve correctness, clarity, and
 the usability of its propositional-logic APIs are welcome.
 

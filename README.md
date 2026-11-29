@@ -1,6 +1,6 @@
-# mittos
+# mitos
 
-`mittos` is an experimental, zero-dependencies TypeScript project for representing propositions
+`mitos` is an experimental, zero-dependencies TypeScript project for representing propositions
 and constructing propositional-logic proofs. It is currently in alpha, so its
 API and behavior may change.
 
