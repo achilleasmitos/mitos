@@ -7,6 +7,7 @@ import {
   type LogicalProposition,
 } from "../../kernel/index.ts";
 
+// Also known as: Identity
 // A -> A
 export const AImpliesA = (
   A: LogicalProposition,
