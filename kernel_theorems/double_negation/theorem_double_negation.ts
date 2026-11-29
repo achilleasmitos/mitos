@@ -60,3 +60,22 @@ export const DoubleNegationElimination = <P extends LogicalProposition>(
 
   return doubleNegImpliesP;
 };
+
+// P -> ~~P
+export const DoubleNegationIntroduction = <P extends LogicalProposition>(
+  P: P,
+): Logical_ImpliesProposition<
+  P,
+  Logical_NotProposition<Logical_NotProposition<P>>
+> => {
+  const notP = Logical_Not(P); // ~P
+  const tripleNegImpliesNeg = DoubleNegationElimination(notP); // ~~~P -> ~P
+  const doubleNotP = Logical_Not(Logical_Not(P)); // ~~P
+  const tripleNegImpliesNeg_Implies_Result = p2_axioms.Axiom3(doubleNotP, P); // (~~~P -> ~P) -> (P -> ~~P)
+  const doubleNegationIntroduction = rules_of_inference.modus_ponens(
+    tripleNegImpliesNeg_Implies_Result,
+    tripleNegImpliesNeg,
+  ); // P -> ~~P
+
+  return doubleNegationIntroduction;
+};

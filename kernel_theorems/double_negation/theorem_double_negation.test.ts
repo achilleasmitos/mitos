@@ -1,7 +1,10 @@
 import { createSimpleProposition } from "../../kernel/helpers.ts";
-import { DoubleNegationElimination } from "./theorem_double_negation.ts";
+import {
+  DoubleNegationElimination,
+  DoubleNegationIntroduction,
+} from "./theorem_double_negation.ts";
 
-const check = () => {
+const checkDoubleNegationElimination = () => {
   const undefinedPropP = createSimpleProposition(
     undefined,
     "undefinedPropositionP",
@@ -18,4 +21,23 @@ const check = () => {
   }
 };
 
-check();
+checkDoubleNegationElimination();
+
+const checkDoubleNegationIntroduction = () => {
+  const undefinedPropP = createSimpleProposition(
+    undefined,
+    "undefinedPropositionP",
+  );
+  const falsePropP = createSimpleProposition(false, "falsePropositionP");
+  const truePropP = createSimpleProposition(true, "truePropositionP");
+  const propositionPValues = [undefinedPropP, falsePropP, truePropP];
+
+  const results = propositionPValues.flatMap((P) =>
+    DoubleNegationIntroduction(P),
+  );
+  if (!results.some((applicationOfTheorem) => applicationOfTheorem.value())) {
+    throw new Error(`Theorem DoubleNegationIntroduction does not hold!`);
+  }
+};
+
+checkDoubleNegationIntroduction();
