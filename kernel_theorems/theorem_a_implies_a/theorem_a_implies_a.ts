@@ -5,9 +5,10 @@ import {
   rules_of_inference,
   type Logical_ImpliesProposition,
   type LogicalProposition,
-} from "./kernel";
+} from "../../kernel/index.ts";
 
-const TheoremAImpliesA = (
+// A -> A
+export const AImpliesA = (
   A: LogicalProposition,
 ): Logical_ImpliesProposition => {
   const B = createSimpleProposition(undefined, "PropositionB");
@@ -28,29 +29,3 @@ const TheoremAImpliesA = (
   ); // A -> A
   return AImpliesA;
 };
-
-const check = () => {
-  console.log(
-    "TheoremAImpliesA is correct if its result's value is true for any proposition as its input.",
-  );
-  console.log(
-    "We check all the possible combinations of values for the input propositions:",
-  );
-  const undefinedProp = createSimpleProposition(
-    undefined,
-    "undefinedPropositionA",
-  );
-  console.log(
-    `TheoremAImpliesA(undefinedProp): ${TheoremAImpliesA(undefinedProp).value()}`,
-  );
-  const falseProp = createSimpleProposition(false, "falsePropositionA");
-  console.log(
-    `TheoremAImpliesA(falseProp): ${TheoremAImpliesA(falseProp).value()}`,
-  );
-  const trueProp = createSimpleProposition(true, "truePropositionA");
-  console.log(
-    `TheoremAImpliesA(trueProp): ${TheoremAImpliesA(trueProp).value()}`,
-  );
-};
-
-check();
