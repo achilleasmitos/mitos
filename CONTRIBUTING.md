@@ -15,16 +15,16 @@ npm ci
 
 ## Before submitting
 
-Run all three checks locally before opening a pull request:
+Run the full local CI suite before opening a pull request:
 
 ```sh
 npm run ci
 ```
 
-GitHub Actions runs these same checks for pushes and pull requests. All three
-must pass for CI to succeed. The individual commands (`npm run lint`,
-`npm run typecheck`, and `npm test`) are also available when you only need to
-run one check.
+GitHub Actions runs these same checks for pushes and pull requests.
+All checks must pass for CI to succeed. The individual commands
+(`npm run format:check`, `npm run lint`, `npm run typecheck`, and `npm test`)
+are also available when you only need to run one check.
 
 ## Changes and pull requests
 

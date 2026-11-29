@@ -51,6 +51,7 @@ export default tseslint.config(
     },
     plugins: {
       "simple-import-sort": simpleImportSort,
+      "@typescript-eslint": tseslint.plugin,
       local: {
         rules: {
           "set-value-scope": setValueScopeRule,
@@ -61,6 +62,16 @@ export default tseslint.config(
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
       "local/set-value-scope": "error",
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          vars: "all",
+          args: "all",
+          argsIgnorePattern: "^_",
+          ignoreRestSiblings: false,
+        },
+      ],
     },
   },
   {

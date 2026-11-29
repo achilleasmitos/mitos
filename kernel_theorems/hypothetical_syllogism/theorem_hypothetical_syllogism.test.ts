@@ -1,7 +1,4 @@
-import {
-  First_Implies_Second,
-  type LogicalProposition,
-} from "../../kernel";
+import { First_Implies_Second, type LogicalProposition } from "../../kernel";
 import { getPropositionCombinations } from "../../testing/helpers.ts";
 import { HypotheticalSyllogism } from "./theorem_hypothetical_syllogism.ts";
 
@@ -10,10 +7,7 @@ const checkHypotheticalSyllogism = (
   Y: LogicalProposition,
   Z: LogicalProposition,
 ) =>
-  HypotheticalSyllogism(
-    First_Implies_Second(X, Y),
-    First_Implies_Second(Y, Z),
-  );
+  HypotheticalSyllogism(First_Implies_Second(X, Y), First_Implies_Second(Y, Z));
 
 const results = getPropositionCombinations(checkHypotheticalSyllogism).flatMap(
   ([X, Y, Z]) => {
