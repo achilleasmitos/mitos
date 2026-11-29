@@ -5,7 +5,8 @@ import {
   type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
+
 import { DoubleNegationElimination } from "../double_negation/theorem_double_negation";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
 import { Suffixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing";

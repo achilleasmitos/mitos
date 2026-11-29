@@ -4,6 +4,10 @@
   "license": "MIT",
   "private": true,
   "type": "module",
+  "imports": {
+    "#kernel": "./kernel/index.ts",
+    "#testing/helpers": "./testing/helpers.ts"
+  },
   "scripts": {
     "ci": "npm run format:check && npm run lint && npm run typecheck && npm test",
     "format:check": "prettier --check .",

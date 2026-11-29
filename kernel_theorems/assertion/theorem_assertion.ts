@@ -6,7 +6,8 @@ import {
   type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
+
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
 import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a";
 

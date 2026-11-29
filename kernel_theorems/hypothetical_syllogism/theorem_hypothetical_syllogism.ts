@@ -3,7 +3,7 @@ import {
   type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
 
 // Also known as: Transitivity of Implication, or simply Chaining
 // X -> Y

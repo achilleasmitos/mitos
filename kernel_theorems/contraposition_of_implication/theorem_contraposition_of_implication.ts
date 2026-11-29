@@ -4,7 +4,8 @@ import {
   type Logical_NotProposition,
   type LogicalProposition,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
+
 import { Contraposition } from "../contraposition/theorem_contraposition";
 import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";

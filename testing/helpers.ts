@@ -1,4 +1,4 @@
-import { createSimpleProposition, type LogicalProposition } from "../kernel";
+import { createSimpleProposition, type LogicalProposition } from "#kernel";
 
 const propositionValues = [undefined, false, true] as const;
 

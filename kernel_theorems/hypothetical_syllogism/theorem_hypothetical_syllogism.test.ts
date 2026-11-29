@@ -1,5 +1,6 @@
-import { First_Implies_Second, type LogicalProposition } from "../../kernel";
-import { getPropositionCombinations } from "../../testing/helpers";
+import { First_Implies_Second, type LogicalProposition } from "#kernel";
+import { getPropositionCombinations } from "#testing/helpers";
+
 import { HypotheticalSyllogism } from "./theorem_hypothetical_syllogism";
 
 const checkHypotheticalSyllogism = (

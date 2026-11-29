@@ -17,7 +17,7 @@ import {
   createSimpleProposition,
   First_Implies_Second,
   rules_of_inference,
-} from "./kernel";
+} from "#kernel";
 
 const P = createSimpleProposition(true, "P");
 const Q = createSimpleProposition(undefined, "Q");

@@ -5,7 +5,7 @@ import {
   type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
 
 // Also known as: Identity
 // A -> A

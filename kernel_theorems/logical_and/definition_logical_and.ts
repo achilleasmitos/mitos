@@ -2,7 +2,7 @@ import {
   First_Implies_Second,
   Logical_Not,
   type LogicalProposition,
-} from "../../kernel";
+} from "#kernel";
 
 export const Logical_And = <
   P extends LogicalProposition,

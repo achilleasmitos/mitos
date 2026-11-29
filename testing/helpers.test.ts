@@ -1,4 +1,5 @@
-import { createSimpleProposition, type LogicalProposition } from "../kernel";
+import { createSimpleProposition, type LogicalProposition } from "#kernel";
+
 import { checkTheorem, getPropositionCombinations } from "./helpers";
 
 const checkThreeParameterCombinations = () => {

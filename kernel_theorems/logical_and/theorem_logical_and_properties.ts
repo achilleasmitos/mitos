@@ -5,7 +5,8 @@ import {
   type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel";
+} from "#kernel";
+
 import { Assertion } from "../assertion/theorem_assertion";
 import { Contraposition } from "../contraposition/theorem_contraposition";
 import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation";

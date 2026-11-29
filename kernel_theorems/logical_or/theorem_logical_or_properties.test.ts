@@ -1,4 +1,5 @@
-import { checkTheorem } from "../../testing/helpers";
+import { checkTheorem } from "#testing/helpers";
+
 import {
   LogicalOrElimination,
   LogicalOrLeftIntroduction,

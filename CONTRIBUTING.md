@@ -29,6 +29,7 @@ are also available when you only need to run one check.
 ## Changes and pull requests
 
 - Keep changes focused and consistent with the existing TypeScript patterns.
+- Use `#kernel` and `#testing/helpers` for imports from project-root modules.
 - Add or update tests when changing behavior.
 - Update the README or other documentation when a change affects how the
   project is used.
