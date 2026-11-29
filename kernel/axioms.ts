@@ -1,9 +1,9 @@
 import type {
-  LogicalProposition,
   Logical_ImpliesProposition,
   Logical_NotProposition,
-} from "./definitions.ts";
-import { First_Implies_Second, Logical_Not } from "./proposition_operators.ts";
+  LogicalProposition,
+} from "./definitions";
+import { First_Implies_Second, Logical_Not } from "./proposition_operators";
 
 // P → (Q → P)
 const Axiom1 = <P extends LogicalProposition, Q extends LogicalProposition>(

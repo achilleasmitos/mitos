@@ -1,11 +1,11 @@
 import {
   createSimpleProposition,
   First_Implies_Second,
-  p2_axioms,
-  rules_of_inference,
   type Logical_ImpliesProposition,
   type LogicalProposition,
-} from "../../kernel/index.ts";
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
 
 // Also known as: Identity
 // A -> A

@@ -1,19 +1,17 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
 import {
   First_Implies_Second,
+  type Logical_ImpliesProposition,
   Logical_Not,
-} from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
+import { Assertion } from "../assertion/theorem_assertion.ts";
+import { Contraposition } from "../contraposition/theorem_contraposition.ts";
 import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation.ts";
 import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet.ts";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
 import { type Logical_AndProposition } from "./definition_logical_and.ts";
-import { Assertion } from "../assertion/theorem_assertion.ts";
-import { Contraposition } from "../contraposition/theorem_contraposition.ts";
 
 // Reminder: P && Q := ~(P -> ~Q)
 

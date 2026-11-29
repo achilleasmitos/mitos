@@ -1,8 +1,8 @@
-import { createSimpleProposition } from "../../kernel/helpers.ts";
+import { createSimpleProposition } from "../../kernel";
 import {
+  LogicalAndIntroduction,
   LogicalAndLeftElimination,
   LogicalAndRightElimination,
-  LogicalAndIntroduction,
 } from "./theorem_logical_and_properties.ts";
 
 const checkLogicalAndLeftElimination = () => {

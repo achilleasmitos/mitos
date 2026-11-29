@@ -1,4 +1,4 @@
-import { createSimpleProposition } from "../../kernel/helpers.ts";
+import { createSimpleProposition } from "../../kernel";
 import { Prefixing, Suffixing } from "./theorem_prefixing_and_suffixing.ts";
 
 const checkPrefixing = () => {

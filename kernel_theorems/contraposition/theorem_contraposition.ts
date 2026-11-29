@@ -1,11 +1,11 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  Logical_NotProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
-import { Logical_Not } from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+import {
+  type Logical_ImpliesProposition,
+  Logical_Not,
+  type Logical_NotProposition,
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
 import { DoubleNegationElimination } from "../double_negation/theorem_double_negation.ts";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
 import { Suffixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";

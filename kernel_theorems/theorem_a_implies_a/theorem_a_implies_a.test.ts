@@ -1,4 +1,4 @@
-import { createSimpleProposition } from "../../kernel/index.ts";
+import { createSimpleProposition } from "../../kernel";
 import { AImpliesA } from "./theorem_a_implies_a.ts";
 
 const check = () => {

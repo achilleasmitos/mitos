@@ -1,8 +1,8 @@
 import type {
-  LogicalProposition,
   Logical_ImpliesProposition,
-} from "./definitions.ts";
-import { PropositionsEqual } from "./helpers.ts";
+  LogicalProposition,
+} from "./definitions";
+import { PropositionsEqual } from "./helpers";
 
 // P -> Q
 // P

@@ -1,4 +1,5 @@
 import tseslint from "typescript-eslint";
+import simpleImportSort from "eslint-plugin-simple-import-sort";
 
 const setValueScopeRule = {
   meta: {
@@ -49,6 +50,7 @@ export default tseslint.config(
       parser: tseslint.parser,
     },
     plugins: {
+      "simple-import-sort": simpleImportSort,
       local: {
         rules: {
           "set-value-scope": setValueScopeRule,
@@ -56,6 +58,8 @@ export default tseslint.config(
       },
     },
     rules: {
+      "simple-import-sort/imports": "error",
+      "simple-import-sort/exports": "error",
       "local/set-value-scope": "error",
     },
   },

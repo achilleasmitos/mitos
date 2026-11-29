@@ -1,5 +1,4 @@
-import { createSimpleProposition } from "../../kernel/helpers.ts";
-import { First_Implies_Second } from "../../kernel/proposition_operators.ts";
+import { createSimpleProposition, First_Implies_Second } from "../../kernel";
 import { Assertion } from "./theorem_assertion.ts";
 
 const check = () => {

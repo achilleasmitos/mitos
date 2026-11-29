@@ -1,9 +1,9 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+import {
+  type Logical_ImpliesProposition,
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
 
 // Also known as: Transitivity of Implication, or simply Chaining
 // X -> Y

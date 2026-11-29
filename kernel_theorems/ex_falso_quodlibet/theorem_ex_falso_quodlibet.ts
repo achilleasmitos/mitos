@@ -1,12 +1,12 @@
 import {
   First_Implies_Second,
-  type LogicalProposition,
   type Logical_ImpliesProposition,
   Logical_Not,
   type Logical_NotProposition,
+  type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-} from "../../kernel/index.ts";
+} from "../../kernel";
 
 // Also known as: Ex Falso Quodlibet
 // ~P -> (P->Q)

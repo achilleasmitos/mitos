@@ -1,25 +1,23 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
 import {
   First_Implies_Second,
+  type Logical_ImpliesProposition,
   Logical_Not,
-} from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
+import { Contraposition } from "../contraposition/theorem_contraposition.ts";
+import { ContrapositionOfImplication } from "../contraposition_of_implication/theorem_contraposition_of_implication.ts";
 import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation.ts";
 import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet.ts";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
+import { LiftImplicationUnderContext } from "../lift_implication_under_context/theorem_lift_implication_under_context.ts";
+import { LogicalAndIntroduction } from "../logical_and/theorem_logical_and_properties.ts";
+import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";
 import {
   Logical_Or,
   type Logical_OrProposition,
 } from "./definition_logical_or.ts";
-import { Contraposition } from "../contraposition/theorem_contraposition.ts";
-import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";
-import { LogicalAndIntroduction } from "../logical_and/theorem_logical_and_properties.ts";
-import { ContrapositionOfImplication } from "../contraposition_of_implication/theorem_contraposition_of_implication.ts";
-import { LiftImplicationUnderContext } from "../lift_implication_under_context/theorem_lift_implication_under_context.ts";
 
 // Reminder: P || Q := ~Q -> P
 

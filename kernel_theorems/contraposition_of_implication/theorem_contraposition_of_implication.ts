@@ -1,13 +1,13 @@
-import type {
-  Logical_ImpliesProposition,
-  Logical_NotProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
-import { Logical_Not } from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+import {
+  type Logical_ImpliesProposition,
+  Logical_Not,
+  type Logical_NotProposition,
+  type LogicalProposition,
+  rules_of_inference,
+} from "../../kernel";
+import { Contraposition } from "../contraposition/theorem_contraposition.ts";
 import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation.ts";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
-import { Contraposition } from "../contraposition/theorem_contraposition.ts";
 import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";
 
 // (P -> Q) -> (~Q -> ~P)

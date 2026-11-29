@@ -1,10 +1,10 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
-import { First_Implies_Second } from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+import {
+  First_Implies_Second,
+  type Logical_ImpliesProposition,
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
 
 // (Q -> R) -> ((P -> Q) -> (P -> R))

@@ -1,9 +1,9 @@
 import type {
-  LogicalProposition,
-  Logical_SimpleProposition,
   Logical_ImpliesProposition,
   Logical_NotProposition,
-} from "./definitions.ts";
+  Logical_SimpleProposition,
+  LogicalProposition,
+} from "./definitions";
 
 export const PropositionsEqual = (
   A: LogicalProposition,

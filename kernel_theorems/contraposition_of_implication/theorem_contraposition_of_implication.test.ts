@@ -1,4 +1,4 @@
-import { createSimpleProposition } from "../../kernel/helpers.ts";
+import { createSimpleProposition } from "../../kernel";
 import { ContrapositionOfImplication } from "./theorem_contraposition_of_implication.ts";
 
 const check = () => {

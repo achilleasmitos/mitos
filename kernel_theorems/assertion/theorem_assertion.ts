@@ -1,14 +1,12 @@
-import { p2_axioms } from "../../kernel/axioms.ts";
-import type {
-  Logical_ImpliesProposition,
-  Logical_NotProposition,
-  LogicalProposition,
-} from "../../kernel/definitions.ts";
 import {
   First_Implies_Second,
+  type Logical_ImpliesProposition,
   Logical_Not,
-} from "../../kernel/proposition_operators.ts";
-import { rules_of_inference } from "../../kernel/rules_of_inference.ts";
+  type Logical_NotProposition,
+  type LogicalProposition,
+  p2_axioms,
+  rules_of_inference,
+} from "../../kernel";
 import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
 import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a.ts";
 

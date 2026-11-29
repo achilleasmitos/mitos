@@ -1,12 +1,12 @@
 import {
   First_Implies_Second,
+  type Logical_ImpliesProposition,
   Logical_Not,
   type Logical_NotProposition,
+  type LogicalProposition,
   p2_axioms,
   rules_of_inference,
-  type Logical_ImpliesProposition,
-  type LogicalProposition,
-} from "../../kernel/index.ts";
+} from "../../kernel";
 import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet.ts";
 import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a.ts";
 

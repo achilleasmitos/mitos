@@ -1,8 +1,8 @@
 import type {
-  LogicalProposition,
-  Logical_NotProposition,
   Logical_ImpliesProposition,
-} from "./definitions.ts";
+  Logical_NotProposition,
+  LogicalProposition,
+} from "./definitions";
 
 export const Logical_Not = <P extends LogicalProposition>(
   P: P,

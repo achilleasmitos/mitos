@@ -1,4 +1,4 @@
-import { createSimpleProposition } from "../../kernel/helpers.ts";
+import { createSimpleProposition } from "../../kernel";
 import { EFQ } from "./theorem_ex_falso_quodlibet.ts";
 
 const check = () => {

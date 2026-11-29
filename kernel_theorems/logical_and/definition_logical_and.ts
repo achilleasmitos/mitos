@@ -1,8 +1,8 @@
 import {
-  Logical_Not,
   First_Implies_Second,
+  Logical_Not,
   type LogicalProposition,
-} from "../../kernel/index.ts";
+} from "../../kernel";
 
 export const Logical_And = <
   P extends LogicalProposition,
