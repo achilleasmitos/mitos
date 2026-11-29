@@ -1,7 +1,8 @@
-import tseslint from "typescript-eslint";
+import type { Rule } from "eslint";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
+import tseslint from "typescript-eslint";
 
-const setValueScopeRule = {
+const setValueScopeRule: Rule.RuleModule = {
   meta: {
     type: "problem",
     docs: {
@@ -10,8 +11,7 @@ const setValueScopeRule = {
     },
     schema: [],
     messages: {
-      restricted:
-        "setValue may only be called inside the kernel folder or modus_ponens_example.ts.",
+      restricted: "setValue may only be called inside the kernel folder.",
     },
   },
   create(context) {
