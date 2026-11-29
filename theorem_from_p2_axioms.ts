@@ -5,7 +5,7 @@ import {
   rules_of_inference,
   type Logical_ImpliesProposition,
   type LogicalProposition,
-} from "./kernel/kernel.ts";
+} from "./kernel";
 
 const TheoremAImpliesA = (
   A: LogicalProposition,
