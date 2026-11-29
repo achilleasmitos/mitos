@@ -42,3 +42,33 @@ export const LogicalAndLeftElimination = <
 
   return result;
 };
+
+// ~(P -> ~Q) -> Q
+export const LogicalAndRightElimination = <
+  P extends LogicalProposition,
+  Q extends LogicalProposition,
+>(
+  P: P,
+  Q: Q,
+): Logical_ImpliesProposition<
+  Logical_NotProposition<
+    Logical_ImpliesProposition<P, Logical_NotProposition<Q>>
+  >,
+  Q
+> => {
+  const notQImplies_PImpliesNotQ = p2_axioms.Axiom1(Logical_Not(Q), P); // ~Q -> (P -> ~Q)
+  const pImpliesNotQ = First_Implies_Second(P, Logical_Not(Q)); // P -> ~Q
+  const doubleNegationOnAbove = DoubleNegationIntroduction(pImpliesNotQ); // (P -> ~Q) -> ~~(P -> ~Q)
+  const notQImpliesNotNot_PImpliesNotQ = HypotheticalSyllogism(
+    notQImplies_PImpliesNotQ,
+    doubleNegationOnAbove,
+  ); // ~Q -> ~~(P -> ~Q)
+  const not_PImpliesNotQ = Logical_Not(pImpliesNotQ); // ~(P -> ~Q)
+  const a3 = p2_axioms.Axiom3(Q, not_PImpliesNotQ);
+  const result = rules_of_inference.modus_ponens(
+    a3,
+    notQImpliesNotNot_PImpliesNotQ,
+  ); // ~(P -> ~Q) -> Q
+
+  return result;
+};
