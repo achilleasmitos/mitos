@@ -1,4 +1,4 @@
-import {
+import type {
   LogicalProposition,
   Logical_NotProposition,
   Logical_ImpliesProposition,
