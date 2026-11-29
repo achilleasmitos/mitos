@@ -14,4 +14,7 @@ export const Logical_And = <
   return Logical_Not(First_Implies_Second(P, Logical_Not(Q))); // ~(P -> ~Q)
 };
 
-export type Logical_AndProposition = ReturnType<typeof Logical_And>;
+export type Logical_AndProposition<
+  P extends LogicalProposition,
+  Q extends LogicalProposition,
+> = ReturnType<typeof Logical_And<P, Q>>;
