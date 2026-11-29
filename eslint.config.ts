@@ -43,6 +43,52 @@ const setValueScopeRule: Rule.RuleModule = {
   },
 };
 
+const noTypeScriptImportExtensionsRule: Rule.RuleModule = {
+  meta: {
+    type: "problem",
+    docs: {
+      description: "disallow TypeScript file extensions in import specifiers",
+    },
+    fixable: "code",
+    schema: [],
+    messages: {
+      restricted:
+        'Remove the ".ts" extension from this import or export specifier.',
+    },
+  },
+  create(context) {
+    const reportSpecifier = (source: { value?: unknown }) => {
+      if (typeof source.value !== "string" || !source.value.endsWith(".ts")) {
+        return;
+      }
+
+      const sourceCode = context.sourceCode;
+      const original = sourceCode.getText(source as never);
+      const replacement = original.replace(/\.ts(?=["'])/, "");
+
+      context.report({
+        node: source as never,
+        messageId: "restricted",
+        fix: (fixer) => fixer.replaceText(source as never, replacement),
+      });
+    };
+
+    return {
+      ImportDeclaration(node) {
+        reportSpecifier(node.source);
+      },
+      ExportNamedDeclaration(node) {
+        if (node.source) {
+          reportSpecifier(node.source);
+        }
+      },
+      ExportAllDeclaration(node) {
+        reportSpecifier(node.source);
+      },
+    };
+  },
+};
+
 export default tseslint.config(
   {
     files: ["**/*.ts"],
@@ -55,6 +101,7 @@ export default tseslint.config(
       local: {
         rules: {
           "set-value-scope": setValueScopeRule,
+          "no-ts-import-extensions": noTypeScriptImportExtensionsRule,
         },
       },
     },
@@ -62,6 +109,7 @@ export default tseslint.config(
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
       "local/set-value-scope": "error",
+      "local/no-ts-import-extensions": "error",
       "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": [
         "error",

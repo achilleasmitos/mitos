@@ -6,12 +6,12 @@ import {
   p2_axioms,
   rules_of_inference,
 } from "../../kernel";
-import { Assertion } from "../assertion/theorem_assertion.ts";
-import { Contraposition } from "../contraposition/theorem_contraposition.ts";
-import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation.ts";
-import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet.ts";
-import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
-import { type Logical_AndProposition } from "./definition_logical_and.ts";
+import { Assertion } from "../assertion/theorem_assertion";
+import { Contraposition } from "../contraposition/theorem_contraposition";
+import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation";
+import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet";
+import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
+import { type Logical_AndProposition } from "./definition_logical_and";
 
 // Reminder: P && Q := ~(P -> ~Q)
 

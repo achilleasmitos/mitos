@@ -5,8 +5,8 @@ import {
   p2_axioms,
   rules_of_inference,
 } from "../../kernel";
-import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
-import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";
+import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
+import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing";
 
 // (X -> (Y -> Z)) -> ((Context -> X) -> ((Context -> Y) -> (Context -> Z)))
 // i.e. if both X and Y imply Z, and Context implies both X and Y, then Context implies Z

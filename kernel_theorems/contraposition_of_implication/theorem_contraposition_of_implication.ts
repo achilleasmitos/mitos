@@ -5,10 +5,10 @@ import {
   type LogicalProposition,
   rules_of_inference,
 } from "../../kernel";
-import { Contraposition } from "../contraposition/theorem_contraposition.ts";
-import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation.ts";
-import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
-import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing.ts";
+import { Contraposition } from "../contraposition/theorem_contraposition";
+import { DoubleNegationIntroduction } from "../double_negation/theorem_double_negation";
+import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
+import { Prefixing } from "../prefixing_and_suffixing/theorem_prefixing_and_suffixing";
 
 // (P -> Q) -> (~Q -> ~P)
 export const ContrapositionOfImplication = <

@@ -1,9 +1,9 @@
-import { checkTheorem } from "../../testing/helpers.ts";
+import { checkTheorem } from "../../testing/helpers";
 import {
   LogicalOrElimination,
   LogicalOrLeftIntroduction,
   LogicalOrRightIntroduction,
-} from "./theorem_logical_or_properties.ts";
+} from "./theorem_logical_or_properties";
 
 checkTheorem(LogicalOrLeftIntroduction);
 checkTheorem(LogicalOrRightIntroduction);

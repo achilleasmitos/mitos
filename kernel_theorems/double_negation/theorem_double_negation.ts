@@ -7,8 +7,8 @@ import {
   p2_axioms,
   rules_of_inference,
 } from "../../kernel";
-import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet.ts";
-import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a.ts";
+import { EFQ } from "../ex_falso_quodlibet/theorem_ex_falso_quodlibet";
+import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a";
 
 // ~~P -> P
 export const DoubleNegationElimination = <P extends LogicalProposition>(

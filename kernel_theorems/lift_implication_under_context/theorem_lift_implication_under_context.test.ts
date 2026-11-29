@@ -1,6 +1,6 @@
 import { First_Implies_Second, type LogicalProposition } from "../../kernel";
-import { checkTheorem } from "../../testing/helpers.ts";
-import { LiftImplicationUnderContext } from "./theorem_lift_implication_under_context.ts";
+import { checkTheorem } from "../../testing/helpers";
+import { LiftImplicationUnderContext } from "./theorem_lift_implication_under_context";
 
 const checkLiftImplicationUnderContext = (
   context: LogicalProposition,

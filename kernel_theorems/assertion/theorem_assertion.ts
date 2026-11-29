@@ -7,8 +7,8 @@ import {
   p2_axioms,
   rules_of_inference,
 } from "../../kernel";
-import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
-import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a.ts";
+import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
+import { AImpliesA } from "../theorem_a_implies_a/theorem_a_implies_a";
 
 // P -> ((P -> ~Q) -> ~Q)
 export const Assertion = <

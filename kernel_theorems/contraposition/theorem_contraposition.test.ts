@@ -1,4 +1,4 @@
-import { checkTheorem } from "../../testing/helpers.ts";
-import { Contraposition } from "./theorem_contraposition.ts";
+import { checkTheorem } from "../../testing/helpers";
+import { Contraposition } from "./theorem_contraposition";
 
 checkTheorem(Contraposition);

@@ -5,7 +5,7 @@ import {
   p2_axioms,
   rules_of_inference,
 } from "../../kernel";
-import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism.ts";
+import { HypotheticalSyllogism } from "../hypothetical_syllogism/theorem_hypothetical_syllogism";
 
 // (Q -> R) -> ((P -> Q) -> (P -> R))
 export const Prefixing = <
