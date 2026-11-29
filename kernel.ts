@@ -131,6 +131,10 @@ export const First_Implies_Second = <
 //#endregion Proposition Operators
 
 //#region Rules of Inference
+// P -> Q
+// P
+// -------
+// Q
 const modus_ponens = <
   P extends LogicalProposition,
   Q extends LogicalProposition,
